@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-container {
+      background: white;
+      width: 400px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: 0.3s ease;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .option {
+      margin: 8px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .hide {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h2 id="question">Question here</h2>
+  <div id="options"></div>
+  <button id="nextBtn">Next</button>
+  <button id="restartBtn" class="hide">Restart</button>
+  <p id="score"></p>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "Which language runs in browser?",
+      options: ["Java", "C", "JavaScript", "Python"],
+      answer: 2
+    },
+    {
+      question: "What does HTML stand for?",
+      options: ["Hyper Trainer Marking Language",
+                "Hyper Text Markup Language",
+                "Hyper Text Marketing Language",
+                "High Text Markup Language"],
+      answer: 2
+    },
+    {
+      question: "Which is a CSS framework?",
+      options: ["React", "Laravel", "Bootstrap", "Django"],
+      answer: 2
+    }
+  ];
+
+  let currentQuestion = 0;
+  let score = 0;
+
+  const questionEl = document.getElementById("question");
+  const optionsEl = document.getElementById("options");
+  const nextBtn = document.getElementById("nextBtn");
+  const restartBtn = document.getElementById("restartBtn");
+  const scoreEl = document.getElementById("score");
+
+  function loadQuestion() {
+    let q = questions[currentQuestion];
+    questionEl.textContent = q.question;
+    optionsEl.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+      let div = document.createElement("div");
+      div.classList.add("option");
+      div.innerHTML = `
+        <input type="radio" name="option" value="${index}">
+        ${option}
+      `;
+      optionsEl.appendChild(div);
+    });
+  }
+
+  nextBtn.addEventListener("click", () => {
+    const selected = document.querySelector("input[name='option']:checked");
+
+    if (!selected) {
+      alert("Select an answer!");
+      return;
+    }
+
+    if (parseInt(selected.value) === questions[currentQuestion].answer) {
+      score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult() {
+    questionEl.textContent = "Quiz Completed!";
+    optionsEl.innerHTML = "";
+    nextBtn.classList.add("hide");
+    scoreEl.textContent = "Your Score: " + score + " / " + questions.length;
+    restartBtn.classList.remove("hide");
+  }
+
+  restartBtn.addEventListener("click", () => {
+    currentQuestion = 0;
+    score = 0;
+    nextBtn.classList.remove("hide");
+    restartBtn.classList.add("hide");
+    scoreEl.textContent = "";
+    loadQuestion();
+  });
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
